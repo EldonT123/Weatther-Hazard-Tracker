@@ -1,0 +1,52 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 82px; /* Adjust based on header */
+  right: 0;
+  width: 500px;
+  height: 100%;
+  background-color: #645d5d;
+  border: 2px solid #000000;
+  color: white;
+  z-index: 1001;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.side-drawer h2 {
+  margin-top: 0;
+}
+
+.side-drawer form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.side-drawer form input,
+.side-drawer form select,
+.side-drawer form textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: #3a3a3a; /* dark input */
+  color: #ffffff;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+.side-drawer form button {
+  padding: 8px 16px;
+  background-color: #2e6da4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

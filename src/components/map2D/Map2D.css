@@ -1,0 +1,21 @@
+.polygon-label {
+  pointer-events: none;
+  background-color: transparent;
+  border: none;
+}
+
+.label-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: black;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}

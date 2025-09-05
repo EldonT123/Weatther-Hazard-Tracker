@@ -1,0 +1,85 @@
+{
+  "name": "hazard-app",
+  "version": "0.1.0",
+  "description": "PSPC Storm Reports Tool",            
+  "author": "Your Name or Department",                
+  "main": "main.js",
+  "build": {
+    "appId": "com.pspc.hazardtool",                  
+    "productName": "HazardTool",
+    "files": [
+      "build/**/*",
+      "server/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "mac": null,
+    "linux": null,
+    "asar": false,
+    "win": {
+      "target": "nsis"
+    },
+    "forceCodeSigning": false,
+    "extraFiles": [
+      {
+        "from": "build",
+        "to": "build"
+      }
+    ]
+  },
+  "private": true,
+  "homepage": "./",
+  "scripts": {
+    "start": "node --max-old-space-size=4096 node_modules/react-scripts/scripts/start.js",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "electron": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "leaflet-draw": "^1.0.4",
+    "multer": "^2.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "devDependencies": {
+    "electron": "^37.2.4",
+    "electron-builder": "^26.0.12"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+  
+}

@@ -1,0 +1,5 @@
+Hazard Polygon Changes
+- Adjust the window pane so that there is a severity button (ie "Is this a severe hazard?") Then once the user clicks on the option a drop down occurs to indicate how severe the hazard is. 
+- Adjust color to be given based on severity
+- Add functionality for user to hover over a hazard and click on it to view the metadata of that hazard
+- Change it so that by default its the last 3 months of data that is automatically loaded. 

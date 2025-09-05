@@ -1,0 +1,62 @@
+.layers-pane {
+  position: fixed;
+  top: 82px; /* match header height */
+  left: 0;
+  width: 240px;
+  bottom: 0; /* fill below header */
+  background-color: #645d5d;
+  color: white;
+  padding: 16px;
+  border: 2px solid #000000;
+  /*box-shadow: 2px 0 8px rgba(0, 0, 0, 0.5);*/
+  z-index: 999;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  max-height: 100vh;
+  overflow-y: auto;
+
+}
+
+.layers-pane h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 8px;
+}
+
+.layer-item {
+  display: flex;
+  align-items: center;
+  margin: 2px 0;
+}
+
+.filter-panel label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+
+.layer-name {
+  flex-grow: 1;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: red;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.toggle-layers-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2100;
+  padding: 8px 12px;
+  background-color: #333;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}

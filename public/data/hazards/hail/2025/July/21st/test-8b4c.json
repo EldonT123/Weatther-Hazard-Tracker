@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -124.145508,
+          52.429222
+        ],
+        [
+          -125.244141,
+          55.178868
+        ],
+        [
+          -120.102539,
+          53.225768
+        ],
+        [
+          -120.541992,
+          51.206883
+        ],
+        [
+          -124.145508,
+          52.429222
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "id": "8b4c8ee5-f58c-4f8d-ba6f-b38ceb747f18",
+    "name": "test",
+    "contributor": "test",
+    "date": "2025-07-21T21:54",
+    "hazardType": "hail",
+    "vulnerability": "test",
+    "abbreviation": "HL",
+    "evidence": "test",
+    "severity": "3",
+    "color": "#ffff00",
+    "isChanged": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -123.123627,
+          49.057819
+        ],
+        [
+          -123.207407,
+          49.207845
+        ],
+        [
+          -123.146975,
+          49.276866
+        ],
+        [
+          -122.858554,
+          49.267907
+        ],
+        [
+          -122.695115,
+          49.193491
+        ],
+        [
+          -122.776148,
+          49.094694
+        ],
+        [
+          -122.953321,
+          49.078508
+        ],
+        [
+          -123.123627,
+          49.057819
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "id": "1eb899b0-17a9-4c7b-84f1-018903139519",
+    "name": "test",
+    "contributor": "test",
+    "date": "2025-07-25T17:48",
+    "hazardType": "flood",
+    "vulnerability": "test",
+    "abbreviation": "FL",
+    "evidence": "test",
+    "severity": "4",
+    "color": "#ffa500",
+    "isChanged": true
+  }
+}

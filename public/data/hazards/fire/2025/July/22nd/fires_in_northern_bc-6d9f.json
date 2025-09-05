@@ -1,0 +1,63 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -121.426392,
+          58.8507
+        ],
+        [
+          -122.2229,
+          58.944341
+        ],
+        [
+          -122.546997,
+          59.195626
+        ],
+        [
+          -122.189941,
+          59.335991
+        ],
+        [
+          -121.948242,
+          59.520389
+        ],
+        [
+          -121.365967,
+          59.537103
+        ],
+        [
+          -120.81665,
+          59.358396
+        ],
+        [
+          -120.618896,
+          59.136499
+        ],
+        [
+          -120.81665,
+          58.935839
+        ],
+        [
+          -121.426392,
+          58.8507
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "id": "6d9faec5-5255-43fd-9fcd-f95ad6778f91",
+    "name": "Fires in Northern BC",
+    "contributor": "Cain Tipton",
+    "date": "2025-07-22T20:20",
+    "hazardType": "fire",
+    "vulnerability": "Large amount of smoke entering the atmosphere",
+    "abbreviation": "F",
+    "evidence": "Large fire in Northern BC caused by thunderstorm",
+    "severity": "5",
+    "color": "#ff0000",
+    "isChanged": true
+  }
+}
