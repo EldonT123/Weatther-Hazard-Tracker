@@ -1,70 +1,85 @@
-# Getting Started with Create React App
+# Weather Hazard Tracking Tool
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack geospatial web application built for Environment Canada's Pacific Storm Prediction Center. The tool allows forecasters to log, visualize, and query historic extreme weather events by drawing hazard polygons on an interactive map, replacing a previously manual Excel-based workflow.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+The application provides forecasters with a centralized system to document weather hazards with rich metadata, enabling teams to assess compounding risks from previous climate events across western Canada. Users can create, edit, search, and filter hazard polygons directly on an interactive 2D map powered by Leaflet.js.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Interactive Hazard Mapping** — Draw custom polygons on a Leaflet-based 2D map to represent weather hazard zones
+- **Rich Metadata Support** — Attach contributor name, hazard type, severity, vulnerability, evidence, and timestamps to each polygon
+- **Search & Filtering** — Query stored hazards by type, contributor, date range, and vulnerability keyword
+- **Layer Management** — Toggle layer visibility, reorder hazard groups via drag-and-drop, and organize by hazard type and date
+- **Session Persistence** — Save polygon sessions to a structured file system organized by hazard type, year, month, and day
+- **Custom Hazard Types** — Define entirely new hazard categories with custom names and abbreviations
+- **Dynamic Legends** — Severity color scale and abbreviation legend update automatically based on visible layers
+- **Data Upload Support** — Import external spatial datasets in GeoJSON, KML, CSV, and Shapefile formats
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Frontend** — React.js, Leaflet.js, Leaflet Draw
+- **Backend** — Node.js, Express.js
+- **Data Storage** — File system (structured JSON/GeoJSON)
+- **Build & Packaging** — Electron (desktop executable), npm
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```
+hazard-app/
+├── public/
+│   └── server/
+│       └── index.js        # Express server — API routes, polygon storage, search logic
+├── src/
+│   ├── App.js              # Primary frontend component — map logic, state management
+│   ├── components/
+│   │   ├── Map2D/          # Leaflet map rendering, polygon drawing and editing
+│   │   ├── polygonPane/    # Polygon creation form
+│   │   ├── polygonEditing/ # Polygon editing popup
+│   │   ├── layerFiles/     # Filter panel and layer list
+│   │   ├── LayerPane/      # Sidebar layer management with drag-and-drop
+│   │   ├── Legends/        # Severity and abbreviation legends
+│   │   └── uploadFiles/    # File upload modal
+│   └── common/utils/       # Shared helpers (search, abbreviation fetch, file parsing)
+└── libs/
+    └── Leaflet/            # Leaflet.js library
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## How It Works
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Creating a Hazard Polygon
+1. Click **Create Polygon** in the toolbar and fill in the metadata form
+2. The map enters drawing mode — click to place points and close the shape by clicking the first point
+3. The polygon is saved to the backend under `data/hazards/{type}/{year}/{month}/{day}/`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Editing a Polygon
+1. Enable **Edit Mode** from the toolbar and click any polygon on the map
+2. Drag the white handles to reshape the geometry
+3. Update metadata fields in the edit pane and click Save
 
-### `npm run eject`
+### Searching Hazards
+Use the filter panel in the left sidebar to query by hazard type, contributor, vulnerability keyword, or date range. Results are rendered as a separate layer on the map.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Running Locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+# Install dependencies
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# Start the backend server
+cd public/server
+node index.js
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# In a separate terminal, start the frontend
+cd ../..
+npm run start
+```
 
-## Learn More
+The app will be available at `http://localhost:3000` with the backend running on port `5000`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Notes
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The 3D map view (powered by CesiumJS) was prototyped but is not active in the current build
+- The desktop executable version (`.exe`) is built using `npm run dist` and packages the full app via Electron
+- A static website build can be generated with `npm run build` for server deployment
